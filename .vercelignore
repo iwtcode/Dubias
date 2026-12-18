@@ -1,0 +1,6 @@
+node_modules
+dist
+.git
+.vercel
+dubias-checker.html
+dubias-checker-lite.html
