@@ -65,8 +65,8 @@ if (res.errors.length || !res.outputFiles?.length) {
 const js = res.outputFiles[0].text.replace(/<\/script/gi, '<\\/script')
 const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8').replace(/<\/style/gi, '<\\/style')
 
-// Exact same 9-path fingerprint icon as sidebar .brand-icon, scaled up with minimal black margin
-const rawFaviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#13161d"/><g transform="translate(1 1) scale(1.25)" fill="none" stroke="#faf9f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></g></svg>`
+// Exact 1:1 copy of sidebar .brand-icon (28x28, rx=8) centering ICO.fp(17)
+const rawFaviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#13161d"/><svg x="5.5" y="5.5" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#faf9f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></svg>`
 const faviconDataUri = `data:image/svg+xml,${encodeURIComponent(rawFaviconSvg)}`
 
 function buildHtml({ embeddedBundle, embeddedZstB64, includeStaticIcon = false }) {
