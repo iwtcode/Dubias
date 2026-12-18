@@ -1,0 +1,5 @@
+{
+  "sha": "99c77bca4a9e07c9d17b9f3e44fd0c274e3356b7",
+  "date": "2026-12-17T19:38:29+08:00",
+  "msg": "ci(cli): skip publication for SDK-only version bumps"
+}

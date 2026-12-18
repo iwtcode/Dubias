@@ -1,0 +1,24 @@
+{
+  "name": "dubias-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Веб-интерфейс для определения языковой модели по числовому отпечатку на базе Ikaleio/dubias",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "build:web": "node build.js --web",
+    "build:standalone": "node build.js",
+    "preview": "npx --yes serve dist -l 4173"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fzstd": "^0.1.1",
+    "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
